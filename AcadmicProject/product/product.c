@@ -20,11 +20,15 @@ void addProduct()
     printf("Enter Quantity:");
     scanf("%f", p.price);
 
-    fprintf(fp, "%d %s %d %.2f\n",
+    printf("Enter Supplier ID:");
+    scanf("%d", &p.supplierID);
+
+    fprintf(fp, "%d %s %d %.2f %d\n",
             p.productID,
             p.productName,
             p.quantity,
-            p.price);
+            p.price),
+            p.supplierID;
 
     fclose(fp);
     printf("Product added successfully\n");
@@ -39,17 +43,19 @@ void viewProducts() {
 
     printf("\nID\tName\tQty\tPrice\n");
 
-    while (fscanf(fp, "%d %s %d %f",
+    while (fscanf(fp, "%d %s %d %f %d ",
                   &p.productID,
                   p.productName,
                   &p.quantity,
-                  &p.price) != EOF) {
+                  &p.price,
+                  &p.supplierID) != EOF) {
 
-        printf("%d  %s %d %.2f\n",
+        printf("%d  %s %d %.2f %d \n",
                p.productID,
                p.productName,
                p.quantity,
-               p.price);
+               p.price,
+               p.supplierID);
     }
 
     fclose(fp);
@@ -65,11 +71,12 @@ void searchProductByID() {
     printf("Enter Product ID to search: ");
     scanf("%d", &searchID);
 
-    while (fscanf(fp, "%d %s %d %f",
+    while (fscanf(fp, "%d %s %d %f %d",
                   &p.productID,
                   p.productName,
                   &p.quantity,
-                  &p.price) != EOF) {
+                  &p.price,
+                  &p.supplierID) != EOF) {
 
         if (p.productID == searchID) {
             printf("\nProduct Found!\n");
@@ -77,6 +84,7 @@ void searchProductByID() {
             printf("Name   : %s\n", p.productName);
             printf("Qty    : %d\n", p.quantity);
             printf("Price  : %.2f\n", p.price);
+            printf("Supplier ID     : %d\n", p.supplierID);
             found = 1;
             break;
         }
@@ -92,7 +100,7 @@ void searchProductByID() {
 
 // search product by Name:
 
-#include <string.h>
+
 
 void searchProductByName() {
     struct Product p;
@@ -103,11 +111,12 @@ void searchProductByName() {
     printf("Enter Product Name to search: ");
     scanf("%s", searchName);
 
-    while (fscanf(fp, "%d %s %d %f",
+    while (fscanf(fp, "%d %s %d %f %d",
                   &p.productID,
                   p.productName,
                   &p.quantity,
-                  &p.price) != EOF) {
+                  &p.price,
+                  &p.supplierID) != EOF) {
 
         if (strcmp(p.productName, searchName) == 0) {
             printf("\nProduct Found!\n");
@@ -115,6 +124,7 @@ void searchProductByName() {
             printf("Name   : %s\n", p.productName);
             printf("Qty    : %d\n", p.quantity);
             printf("Price  : %.2f\n", p.price);
+            printf("Supplier ID     : %d\n", p.supplierID);
             found = 1;
             break;
         }
@@ -128,7 +138,7 @@ void searchProductByName() {
 }
 
 
-void updateProductByID() {
+void updateProduct() {
     struct Product p;
     int searchID, found = 0;
     FILE *fp, *temp;
@@ -139,11 +149,12 @@ void updateProductByID() {
     printf("Enter Product ID to update: ");
     scanf("%d", &searchID);
 
-    while (fscanf(fp, "%d %s %d %f",
+    while (fscanf(fp, "%d %s %d %f %d",
                   &p.productID,
                   p.productName,
                   &p.quantity,
-                  &p.price)!= EOF) {
+                  &p.price,
+                  &p.supplierID)!= EOF) {
 
         if (p.productID == searchID) {
             printf("\nProduct Found! Enter new details:\n");
@@ -157,14 +168,18 @@ void updateProductByID() {
             printf("Enter New Price: ");
             scanf("%f", &p.price);
 
+            printf("Enter New Suplier ID: ");
+            scanf("%s", p.supplierID);
+
             found = 1;
         }
 
-        fprintf(temp, "%d %s %d %.2f\n",
+        fprintf(temp, "%d %s %d %.2f %d\n",
                 p.productID,
                 p.productName,
                 p.quantity,
-                p.price);
+                p.price,
+                &p.supplierID);
     }
 
     fclose(fp);
@@ -181,7 +196,7 @@ void updateProductByID() {
 }
 
 
-void deleteProductByID() {
+void deleteProduct() {
     struct Product p;
     int searchID, found = 0;
     FILE *fp, *temp;
@@ -189,19 +204,15 @@ void deleteProductByID() {
     fp = fopen("product.txt", "r");
     temp = fopen("temp.txt", "w");
 
-    if (fp == NULL || temp == NULL) {
-        printf("File error!\n");
-        return;
-    }
-
     printf("Enter Product ID to delete: ");
     scanf("%d", &searchID);
 
-    while (fscanf(fp, "%d %s %d %f",
+    while (fscanf(fp, "%d %s %d %f %d",
                   &p.productID,
                   p.productName,
                   &p.quantity,
-                  &p.price) != EOF) {
+                  &p.price,
+                  &p.supplierID) != EOF) {
 
         if (p.productID == searchID) {
             found = 1;      // product mil gaya
@@ -212,7 +223,8 @@ void deleteProductByID() {
                 p.productID,
                 p.productName,
                 p.quantity,
-                p.price);
+                p.price,
+                p.supplierID);
     }
 
     fclose(fp);
@@ -226,5 +238,89 @@ void deleteProductByID() {
         remove("temp.txt");
         printf("\nProduct ID not found!\n");
     }
+
 }
+
+void displayProductsAscendingByID() {
+    struct Product p[100];
+    FILE *fp;
+    int count = 0;
+    int i, j;
+
+    while (fscanf(fp, "%d %s %d %f",
+                  &p[count].productID,
+                  p[count].productName,
+                  &p[count].quantity,
+                  &p[count].price) != EOF) {
+        count++;
+    }
+
+    fclose(fp);
+
+    if (count == 0) {
+        printf("No products to display\n");
+        return;
+    }
+
+ 
+    for (i = 0; i < count - 1; i++) {
+        for (j = i + 1; j < count; j++) {
+            if (p[i].productID > p[j].productID) {
+                struct Product temp = p[i];
+                p[i] = p[j];
+                p[j] = temp;
+            }
+        }
+    }
+
+    
+    printf("\nID\tName\tQuantity\tPrice\n");
+    printf("----------------------------------------\n");
+
+    for (i = 0; i < count; i++) {
+        printf("%d\t%s\t%d\t\t%.2f\n",
+               p[i].productID,
+               p[i].productName,
+               p[i].quantity,
+               p[i].price);
+    }
+}
+
+void viewProductsBySupplier(int supplierID) {
+    FILE *fp;
+    struct Product p;
+    int found = 0;
+
+    fp = fopen("product.txt", "r");
+
+    printf("\nProducts of Supplier ID %d:\n", supplierID);
+    printf("ID\tName\tQty\tPrice\n");
+    printf("---------------------------------\n");
+
+    while (fscanf(fp, "%d %d %s %d %f",
+                  &p.productID,
+                  &p.supplierID,
+                  p.productName,
+                  &p.quantity,
+                  &p.price) != EOF) {
+
+        if (p.supplierID == supplierID) {
+            printf("%d\t%s\t%d\t%.2f\n",
+                   p.productID,
+                   p.productName,
+                   p.quantity,
+                   p.price);
+            found = 1;
+        }
+    }
+
+    if (!found) {
+        printf("No products found for this supplier\n");
+    }
+
+    fclose(fp);
+}
+
+
+
 

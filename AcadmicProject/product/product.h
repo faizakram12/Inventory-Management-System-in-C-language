@@ -6,12 +6,17 @@ struct Product{
     char productName[50];
     int quantity;
     float price;
+    int supplierID;
 };
 
 void addProduct();
-void viewProduct();
+void viewProducts();
 void searchProductByID();
+void searchProductByName();
 void updateProduct();
 void deleteProduct();
+void displayProductsAscendingByID();
+void viewProductsBySupplier(int supplierID);
+
 
 #endif
